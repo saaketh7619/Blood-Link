@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results - BloodLink</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #fff5f5;
+      font-family: Arial, sans-serif;
+    }
+
+    .results-page {
+      min-height: 100vh;
+      padding: 30px 16px 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-sizing: border-box;
+    }
+
+    .result-video {
+      width: min(96vw, 920px);
+      aspect-ratio: 16 / 9;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      background: #000;
+      margin-top: 20px;
+      margin-bottom: 32px;
+    }
+
+    .result-video video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .result-buttons {
+      width: min(96vw, 920px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .result-btn {
+      background: linear-gradient(135deg, #ff1a1a, #cc0000);
+      color: white;
+      border: none;
+      padding: 22px 18px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 10px 25px rgba(255, 0, 0, 0.2);
+    }
+
+    .result-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .back-btn {
+      margin-top: 28px;
+      width: min(96vw, 920px);
+      background: white;
+      border: 2px solid #d40000;
+      color: #d40000;
+      padding: 14px 40px;
+      border-radius: 40px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #d40000;
+      color: white;
+    }
+
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 14px;
+      box-sizing: border-box;
+    }
+
+    .popup-card {
+      width: min(98vw, 980px);
+      max-height: 92vh;
+      overflow: auto;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .popup-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 46px;
+      height: 46px;
+      border: none;
+      border-radius: 50%;
+      background: #d40000;
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(212, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: 0.25s;
+    }
+
+    .popup-close:hover {
+      background: #b30000;
+      transform: scale(1.06) rotate(90deg);
+    }
+
+    .popup-title {
+      margin: 0 0 10px;
+      color: #d40000;
+      font-size: 28px;
+      font-weight: bold;
+      text-align: center;
+      padding-right: 40px;
+    }
+
+    .popup-subtitle {
+      margin: 0 0 18px;
+      text-align: center;
+      color: #555;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .hospital-results,
+    .donor-results {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hospital-card,
+    .donor-card {
+      background: #fff5f5;
+      border: 1px solid #ffd0d0;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .hospital-name,
+    .donor-name {
+      font-size: 20px;
+      font-weight: bold;
+      color: #111;
+      margin-bottom: 6px;
+    }
+
+    .hospital-info,
+    .donor-info {
+      color: #333;
+      line-height: 1.6;
+      margin: 4px 0;
+      font-size: 15px;
+    }
+
+    .hospital-actions,
+    .donor-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .hospital-actions a,
+    .donor-actions a {
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .call-btn {
+      background: #d40000;
+      color: #fff;
+    }
+
+    .maps-btn {
+      background: #111;
+      color: #fff;
+    }
+
+    .whatsapp-btn {
+      background: #25D366;
+      color: #fff;
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 26px 16px;
+      color: #d40000;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    @media(max-width:768px) {
+      .result-video {
+        width: 96vw;
+        aspect-ratio: 16 / 9;
+        border-radius: 22px;
+      }
+
+      .result-btn {
+        font-size: 16px;
+        padding: 18px 16px;
+      }
+
+      .back-btn {
+        font-size: 16px;
+        padding: 13px 32px;
+      }
+
+      .popup-card {
+        padding: 18px 14px 16px;
+        border-radius: 22px;
+      }
+
+      .popup-title {
+        font-size: 22px;
+        padding-right: 46px;
+      }
+
+      .popup-close {
+        width: 42px;
+        height: 42px;
+        font-size: 24px;
+        top: 12px;
+        right: 12px;
+      }
+
+      .hospital-name,
+      .donor-name {
+        font-size: 18px;
+      }
+
+      .hospital-info,
+      .donor-info {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <h1 class="logo">🩸 BloodLink</h1>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search.html">Find Blood</a></li>
+      <li><a href="donor.html">Become Donor</a></li>
+    </ul>
+  </nav>
+
+  <section class="results-page">
+
+    <div class="result-video">
+      <video autoplay muted loop playsinline >
+        <source src="blood-animation-v1.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="result-buttons">
+      <button class="result-btn" id="hospitalSearchBtn" type="button">
+        🏥 Search Blood By Nearby Hospitals
+      </button>
+
+      <button class="result-btn" id="donorSearchBtn" type="button">
+        🩸 Search Blood By Nearby Available Donors
+      </button>
+    </div>
+
+    <button class="back-btn" type="button" onclick="window.history.back()">
+      ← Back
+    </button>
+
+  </section>
+
+  <!-- HOSPITAL POPUP -->
+  <div class="popup-overlay" id="hospitalPopup">
+    <div class="popup-card">
+      <button class="popup-close" id="closeHospitalPopup" type="button">×</button>
+
+      <h2 class="popup-title" id="hospitalTitle">Nearby Hospitals</h2>
+      <p class="popup-subtitle" id="hospitalSummary">
+        NOTE :- THE HOSPITALS ARE SORTED WITH RESPECT TO YOUR LIVE LOCATION
+      </p>
+
+      <div class="hospital-results" id="hospitalResults"></div>
+    </div>
+  </div>
+
+  <!-- DONOR POPUP -->
+  <div class="popup-overlay" id="donorPopup">
+    <div class="popup-card">
+      <button class="popup-close" id="closeDonorPopup" type="button">×</button>
+
+      <h2 class="popup-title" id="donorTitle">Nearby Available Donors</h2>
+      <p class="popup-subtitle" id="donorSummary">
+        NOTE :- THE DONORS ARE SORTED WITH RESPECT TO YOUR LIVE LOCATION
+      </p>
+
+      <div class="donor-results" id="donorResults"></div>
+    </div>
+  </div>
+
+  <script>
+    const searchData = JSON.parse(localStorage.getItem("bloodSearchData") || "{}");
+    const selectedCityRaw = (searchData.city || "").trim();
+    const selectedCity = selectedCityRaw.toLowerCase();
+
+    const hospitalPopup = document.getElementById("hospitalPopup");
+    const closeHospitalPopup = document.getElementById("closeHospitalPopup");
+    const hospitalResults = document.getElementById("hospitalResults");
+    const hospitalSummary = document.getElementById("hospitalSummary");
+    const hospitalTitle = document.getElementById("hospitalTitle");
+    const hospitalSearchBtn = document.getElementById("hospitalSearchBtn");
+
+    function calculateDistance(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) *
+        Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
+
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    const vizagHospitals = [
+      {
+        name: "King George Hospital",
+        address: "Opp. District Collector Office, Maharanipeta, Visakhapatnam, Andhra Pradesh 530002",
+        phone: "9849903060",
+        lat: 17.7059,
+        lng: 83.3057
+      },
+      {
+        name: "CARE Hospitals",
+        address: "17-1-1, KGH Rd, Maharani Peta, Visakhapatnam, Andhra Pradesh 530002",
+        phone: "08913067000",
+        lat: 17.7043,
+        lng: 83.3038
+      },
+      {
+        name: "Apollo Hospitals",
+        address: "Door No 10, Executive Court, 50-80, Waltair Main Rd, Opp Daspalla, Ram Nagar, Visakhapatnam, Andhra Pradesh 530002",
+        phone: "08912727272",
+        lat: 17.7247,
+        lng: 83.3056
+      },
+      {
+        name: "MGM SevenHills Hospital",
+        address: "Rockdale Layout, Waltair Main Rd, Ram Nagar, Visakhapatnam, Andhra Pradesh 530002",
+        phone: "08916677777",
+        lat: 17.7294,
+        lng: 83.3174
+      },
+      {
+        name: "Indus Hospitals",
+        address: "KGH Down Road Near Jagadamba Junction, Maharani Peta, Visakhapatnam, Andhra Pradesh 530002",
+        phone: "9848724365",
+        lat: 17.7049,
+        lng: 83.2998
+      },
+      {
+        name: "MyCure Hospitals",
+        address: "15-2-9, Gokhale Rd, Krishna Nagar, Maharani Peta, Visakhapatnam, Andhra Pradesh 530002",
+        phone: "08913044545",
+        lat: 17.7110,
+        lng: 83.3009
+      },
+      {
+        name: "Sri Surya Hospital",
+        address: "15-14, 9/1, Krishna Nagar Rd, Srirangapuram, Krishna Nagar, Maharani Peta, Visakhapatnam, Andhra Pradesh 530002",
+        phone: "08912552233",
+        lat: 17.7120,
+        lng: 83.3017
+      },
+      {
+        name: "KIMS-ICON Hospital",
+        address: "32-11-02, Sheela Nagar, BHPV Post, Visakhapatnam, Andhra Pradesh 530012",
+        phone: "08913536379",
+        lat: 17.6920,
+        lng: 83.2050
+      },
+      {
+        name: "Mahatma Gandhi Cancer Hospital & Research Institute",
+        address: "1/7, MVP Colony, Visakhapatnam, Andhra Pradesh 530017",
+        phone: "+918912878787",
+        lat: 17.7550,
+        lng: 83.3440
+      },
+      {
+        name: "GITAM Hospital",
+        address: "Rushikonda, Visakhapatnam, Andhra Pradesh",
+        phone: "+919640556454",
+        lat: 17.7816,
+        lng: 83.3845
+      }
+    ];
+
+    function openHospitalPopup() {
+      hospitalTitle.textContent = selectedCityRaw
+        ? `Nearby Hospitals - ${selectedCityRaw}`
+        : "Nearby Hospitals";
+
+      if (selectedCity !== "visakhapatnam") {
+        hospitalSummary.textContent = "INFORMATION NEEDS TO BE UPDATED FOR THIS CITY";
+        hospitalResults.innerHTML = `
+          <div class="no-data">
+            No hospital results found for ${selectedCityRaw || "the selected city"}.
+          </div>
+        `;
+
+        hospitalPopup.style.display = "flex";
+        return;
+      }
+
+      if (!navigator.geolocation) {
+        hospitalSummary.textContent = "NOTE :- THE HOSPITALS ARE SORTED WITH RESPECT TO YOUR LIVE LOCATION";
+        hospitalResults.innerHTML = `
+          <div class="no-data">
+            Location access is required to search nearby hospitals.
+          </div>
+        `;
+        hospitalPopup.style.display = "flex";
+        return;
+      }
+
+      hospitalSummary.textContent = "NOTE :- THE HOSPITALS ARE SORTED WITH RESPECT TO YOUR LIVE LOCATION";
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const userLat = position.coords.latitude;
+          const userLon = position.coords.longitude;
+
+          const sortedHospitals = vizagHospitals
+            .map((hospital) => ({
+              ...hospital,
+              distance: calculateDistance(userLat, userLon, hospital.lat, hospital.lng)
+            }))
+            .sort((a, b) => a.distance - b.distance);
+
+          hospitalResults.innerHTML = sortedHospitals.map((hospital) => {
+            const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hospital.name + ", " + hospital.address)}`;
+
+            return `
+              <div class="hospital-card">
+                <div class="hospital-name">${hospital.name}</div>
+                <div class="hospital-info">📍 ${hospital.address}</div>
+                <div class="hospital-info">🛣️ ${hospital.distance.toFixed(1)} km away</div>
+                <div class="hospital-info">📞 ${hospital.phone}</div>
+
+                <div class="hospital-actions">
+                  <a class="call-btn" href="tel:${hospital.phone}">Call</a>
+                  <a class="maps-btn" href="${mapsLink}" target="_blank">Maps</a>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          hospitalPopup.style.display = "flex";
+        },
+        () => {
+          hospitalResults.innerHTML = `
+            <div class="no-data">
+              Please allow location access to view nearby hospitals.
+            </div>
+          `;
+          hospitalPopup.style.display = "flex";
+        }
+      );
+    }
+
+    hospitalSearchBtn.addEventListener("click", openHospitalPopup);
+
+    closeHospitalPopup.addEventListener("click", function () {
+      hospitalPopup.style.display = "none";
+    });
+
+    hospitalPopup.addEventListener("click", function (e) {
+      if (e.target === hospitalPopup) {
+        hospitalPopup.style.display = "none";
+      }
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      query,
+      where
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBzOhq0N6ph6g28jfC-NlMd74ldyz8AcFI",
+      authDomain: "bloodlink-d8a8f.firebaseapp.com",
+      projectId: "bloodlink-d8a8f",
+      storageBucket: "bloodlink-d8a8f.firebasestorage.app",
+      messagingSenderId: "15773234921",
+      appId: "1:15773234921:web:79aa27932cc6271b35e278"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const donorSearchData = JSON.parse(localStorage.getItem("bloodSearchData") || "{}");
+    const donorSelectedBloodRaw = (donorSearchData.blood || "").trim();
+    const donorSelectedCityRaw = (donorSearchData.city || "").trim();
+
+    const donorPopup = document.getElementById("donorPopup");
+    const closeDonorPopup = document.getElementById("closeDonorPopup");
+    const donorResults = document.getElementById("donorResults");
+    const donorSummary = document.getElementById("donorSummary");
+    const donorTitle = document.getElementById("donorTitle");
+    const donorSearchBtn = document.getElementById("donorSearchBtn");
+
+    function calculateDonorDistance(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) *
+        Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
+
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function openDonorPopup() {
+      donorTitle.textContent = donorSelectedCityRaw
+        ? `Nearby Available Donors - ${donorSelectedCityRaw}`
+        : "Nearby Available Donors";
+
+      if (!donorSelectedBloodRaw || !donorSelectedCityRaw) {
+        donorResults.innerHTML = `
+          <div class="no-data">
+            No donor results found for the selected city.
+          </div>
+        `;
+        donorPopup.style.display = "flex";
+        return;
+      }
+
+      if (!navigator.geolocation) {
+        donorResults.innerHTML = `
+          <div class="no-data">
+            Location access is required to search nearby donors.
+          </div>
+        `;
+        donorPopup.style.display = "flex";
+        return;
+      }
+
+      donorSummary.textContent = " NOTE :- THE DONORS ARE SORTED WITH RESPECT TO YOUR LIVE LOCATION";
+
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          try {
+            const userLat = position.coords.latitude;
+            const userLon = position.coords.longitude;
+
+            const q = query(
+              collection(db, "donors"),
+              where("blood", "==", donorSelectedBloodRaw),
+              where("city", "==", donorSelectedCityRaw)
+            );
+
+            const snap = await getDocs(q);
+
+            if (snap.empty) {
+              donorSummary.textContent = "INFORMATION NEEDS TO BE UPDATED FOR THIS CITY";
+
+              donorResults.innerHTML = `
+                <div class="no-data">
+                  No donor results found for ${donorSelectedCityRaw}.
+                </div>
+              `;
+              donorPopup.style.display = "flex";
+              return;
+            }
+
+            const donors = [];
+
+            snap.forEach((doc) => {
+              const d = doc.data();
+              let distance = 0;
+
+              if (d.latitude && d.longitude) {
+                distance = calculateDonorDistance(userLat, userLon, d.latitude, d.longitude);
+              }
+
+              donors.push({
+                ...d,
+                distance
+              });
+            });
+
+            donors.sort((a, b) => a.distance - b.distance);
+
+            donorResults.innerHTML = donors.map((donor) => {
+              const whatsappLink = `https://wa.me/91${donor.phone}`;
+              const mapsLink = donor.latitude && donor.longitude
+                ? `https://www.google.com/maps/search/?api=1&query=${donor.latitude},${donor.longitude}`
+                : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(donor.name + ", " + donor.city)}`;
+              return `
+                <div class="donor-card">
+                  <div class="donor-name">${donor.name}</div>
+                  <div class="donor-info">🩸 ${donor.blood} | ${donor.city}</div>
+                  <div class="donor-info">🛣️ ${donor.distance.toFixed(1)} km away</div>
+                  <div class="donor-info">📞 ${donor.phone}</div>
+
+                  <div class="donor-actions">
+                    <a class="call-btn" href="tel:${donor.phone}">Call</a>
+                     <a class="maps-btn" href="${mapsLink}" target="_blank">Maps</a>
+                    <a class="whatsapp-btn" href="${whatsappLink}" target="_blank">WhatsApp</a>
+                  </div>
+                </div>
+              `;
+            }).join("");
+
+            donorPopup.style.display = "flex";
+          } catch (error) {
+            console.log(error);
+            donorResults.innerHTML = `
+              <div class="no-data">
+                Could not load donor results right now.
+              </div>
+            `;
+            donorPopup.style.display = "flex";
+          }
+        },
+        () => {
+          donorResults.innerHTML = `
+            <div class="no-data">
+              Please allow location access to view nearby donors.
+            </div>
+          `;
+          donorPopup.style.display = "flex";
+        }
+      );
+    }
+
+    donorSearchBtn.addEventListener("click", openDonorPopup);
+
+    closeDonorPopup.addEventListener("click", function () {
+      donorPopup.style.display = "none";
+    });
+
+    donorPopup.addEventListener("click", function (e) {
+      if (e.target === donorPopup) {
+        donorPopup.style.display = "none";
+      }
+    });
+  </script>
+
+  <script src="chatbot.js"></script>
+
+</body>
+
+</html>

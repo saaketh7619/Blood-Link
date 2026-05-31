@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>BloodLink Login</title>
+
+  <link rel="stylesheet" href="login.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script defer src="login.js"></script>
+</head>
+
+<body>
+
+  <div class="login-screen">
+
+    <div class="blood-orb orb-left"></div>
+    <div class="blood-orb orb-right"></div>
+
+    <div class="blood-bubbles">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="blood-bubbles-top">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+
+
+
+    <div class="login-container">
+
+      <div class="login-box">
+
+        <!-- LOGO -->
+        <div class="login-top">
+          <img src="logo.png" alt="BloodLink Logo" class="login-logo">
+        </div>
+
+        <!-- SUBTITLE -->
+        <p class="subtitle">
+          Verify your email using OTP
+        </p>
+
+        <!-- STEP 1 -->
+        <div id="step1">
+
+          <!-- USERNAME -->
+          <input type="text" id="username" placeholder="Enter your username" />
+
+          <!-- MOBILE NUMBER -->
+          <input type="tel" id="mobile" placeholder="Enter mobile number" maxlength="10" inputmode="numeric"
+            pattern="[0-9]{10}" />
+
+          <!-- EMAIL -->
+          <input type="email" id="email" placeholder="Enter your email" />
+
+          <!-- SEND OTP -->
+          <button id="sendOtpBtn">
+            Send OTP
+          </button>
+
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="step2" style="display:none;">
+
+          <input type="text" id="otpInput" placeholder="Enter OTP" />
+
+          <button id="verifyBtn">
+            Verify OTP
+          </button>
+
+        </div>
+
+        <!-- MESSAGE -->
+        <p id="message"></p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- SUCCESS POPUP -->
+
+<div id="successPopup" class="popup-overlay">
+
+  <div class="popup-box success-popup">
+
+    <img src="success.png" class="popup-image">
+
+    <h2>Verification Successful</h2>
+
+    <p>
+      Welcome to BloodLink
+    </p>
+
+    <button id="continueBtn">
+      Continue
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- FAILURE POPUP -->
+
+<div id="failPopup" class="popup-overlay">
+
+  <div class="popup-box fail-popup">
+
+    <img src="fail.png" class="popup-image">
+
+    <h2>Verification Failed</h2>
+
+    <p>
+      Invalid OTP. Please try again.
+    </p>
+
+    <button id="retryBtn">
+      Retry
+    </button>
+
+  </div>
+
+</div>
+
+<!-- INTRO SCREEN -->
+
+<div id="introScreen">
+
+  <video
+    id="introVideo"
+    autoplay
+    muted
+    playsinline
+  >
+
+    <source src="intro.mp4" type="video/mp4">
+
+  </video>
+
+  <button id="skipIntroBtn">
+    Skip
+  </button>
+
+</div>
+</body>
+
+</html>

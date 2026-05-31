@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become Donor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h1 class="logo">🩸 BloodLink</h1>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="search.html">Find Blood</a></li>
+            <li><a href="donor.html">Become Donor</a></li>
+        </ul>
+ 
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-text">
+            <h2>Become a Life Saver</h2>
+
+            <p>
+                Register as donor and help someone in emergency.
+            </p>
+
+            <button id="openDonor">
+                Register as Donor
+            </button>
+        </div>
+
+        <div class="hero-image">
+
+            <img src="https://media.istockphoto.com/id/1181591105/vector/blood-donation-vector-illustration-emergency-and-blood-transfusion-concept-patient-support.jpg?s=612x612&w=0&k=20&c=9S8qp0ul8zTyOolJf0RVEhrJcogYobbZpCFy8Y887xU="
+                alt="Blood Donation">
+
+        </div>
+    </section>
+
+    <!-- DONOR MODAL -->
+
+    <div class="modal" id="donorModal">
+
+        <div class="modal-box">
+
+            <span class="close" id="closeDonor">
+                &times;
+            </span>
+
+            <h2>🩸 Donor Registration</h2>
+
+            <img class="donor-top-image"
+                src="https://www.hunterdonhealth.org/sites/default/files/styles/large/public/2022-04/blood-1551281183.png?itok=ntm2VR3C"
+                alt="Blood Donation">
+
+            <form id="donorForm">
+
+                <input type="text"
+                    placeholder="Full Name"
+                    required>
+
+                <select required>
+
+                    <option value="">
+                        Select Blood Group
+                    </option>
+
+                    <option>A+</option>
+                    <option>A-</option>
+                    <option>B+</option>
+                    <option>B-</option>
+                    <option>AB+</option>
+                    <option>AB-</option>
+                    <option>O+</option>
+                    <option>O-</option>
+
+                </select>
+
+                <input type="tel"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    placeholder="Phone Number"
+                    required>
+
+                <input type="email"
+                    id="email"
+                    placeholder="Enter your Email"
+                    required>
+
+                <label style="display:flex; align-items:center; gap:10px;">
+
+                    <input type="checkbox"
+                        id="ageCheck"
+                        required>
+
+                    I confirm that I am 18+ years old
+
+                </label>
+
+                <select required>
+
+                    <option value="">
+                        Select City
+                    </option>
+
+                    <option>Ahmedabad</option>
+                    <option>Amritsar</option>
+                    <option>Bengaluru</option>
+                    <option>Bhopal</option>
+                    <option>Bhubaneswar</option>
+                    <option>Chandigarh</option>
+                    <option>Chennai</option>
+                    <option>Coimbatore</option>
+                    <option>Cuttack</option>
+                    <option>Dehradun</option>
+                    <option>Delhi</option>
+                    <option>Dhanbad</option>
+                    <option>Faridabad</option>
+                    <option>Ghaziabad</option>
+                    <option>Gurugram</option>
+                    <option>Guwahati</option>
+                    <option>Gwalior</option>
+                    <option>Hyderabad</option>
+                    <option>Indore</option>
+                    <option>Jaipur</option>
+                    <option>Jalandhar</option>
+                    <option>Jammu</option>
+                    <option>Jodhpur</option>
+                    <option>Kanpur</option>
+                    <option>Kochi</option>
+                    <option>Kolkata</option>
+                    <option>Kota</option>
+                    <option>Lucknow</option>
+                    <option>Ludhiana</option>
+                    <option>Madurai</option>
+                    <option>Mangaluru</option>
+                    <option>Mumbai</option>
+                    <option>Mysuru</option>
+                    <option>Nagpur</option>
+                    <option>Nashik</option>
+                    <option>Noida</option>
+                    <option>Patna</option>
+                    <option>Pune</option>
+                    <option>Raipur</option>
+                    <option>Rajkot</option>
+                    <option>Ranchi</option>
+                    <option>Siliguri</option>
+                    <option>Surat</option>
+                    <option>Thane</option>
+                    <option>Tirupati</option>
+                    <option>Trichy</option>
+                    <option>Udaipur</option>
+                    <option>Vadodara</option>
+                    <option>Varanasi</option>
+                    <option>Vijayawada</option>
+                    <option>Visakhapatnam</option>
+                    <option>Warangal</option>
+
+                </select>
+
+                <button type="submit">
+                    Register
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- SUCCESS POPUP -->
+
+    <div class="success-popup" id="successPopup">
+
+        <div class="success-box">
+
+            <span class="success-close" id="closeSuccess">
+                &times;
+            </span>
+
+            <img src="https://i.ibb.co/TxhQHkzM/Gemini-Generated-Image-bdvkvkbdvkvkbdvk.png"
+                alt="Thank You">
+
+            <h2>
+                Thank You ❤️
+            </h2>
+
+            <p>
+                Your donor registration was successful.
+                <br>
+                You may help save lives!
+            </p>
+
+            <button id="okSuccess">
+                Awesome
+            </button>
+
+        </div>
+    </div>
+
+  <!-- WARNING MODAL -->
+<div class="modal" id="warningModal">
+  <div class="modal-box warning-box">
+    <span class="close" onclick="closeWarning()">&times;</span>
+
+    <div class="warning-icon">⚠️</div>
+
+    <h2>Emergency Responsibility Notice</h2>
+
+    <p>
+        THIS IS NOT A JOKE 
+    </p>    
+
+    <p>
+      This platform is built to save real human lives.
+    </p>
+
+    <p>
+      People may contact you during emergencies, accidents, surgery, or critical situations.
+    </p>
+
+    <p class="warning-highlight">
+      Register only if you are genuinely ready to help when someone needs blood.
+    </p>
+
+    <p class="warning-final">
+      Continue only if you are serious, responsible, and ready to stand for humanity.
+    </p>
+
+    <button onclick="confirmWarning()">
+      I Understand & Continue
+    </button>
+  </div>
+</div>  
+     
+ 
+<div class="modal" id="otpModal" style="display:none;">
+  <div class="modal-box" style="text-align:center;">
+    <h2>📧 Email Verification</h2>
+    <p style="margin-top:10px;">Enter the OTP sent to your email</p>
+
+    <input
+      type="text"
+      id="otpInput"
+      maxlength="4"
+      placeholder="Enter OTP"
+      style="
+        margin-top:20px;
+        padding:12px;
+        width:220px;
+        font-size:18px;
+        text-align:center;
+      "
+    >
+
+    <br><br>
+
+    <button id="verifyOtpBtn" type="button">
+      Verify OTP
+    </button>
+  </div>
+</div>
+ <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+ <script type="module" src="script.js"></script>
+<script src="chatbot.js"></script>
+ 
+
+</body>
+
+</html>

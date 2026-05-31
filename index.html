@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodLink</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h1 class="logo">🩸 BloodLink</h1>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="search.html">Find Blood</a></li>
+            <li><a href="donor.html">Become Donor</a></li>
+        </ul>
+
+      
+
+
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-text">
+            <h2>Donate Blood, Save Lives ❤️</h2>
+
+            <p>
+                A fast and trusted platform connecting blood donors with patients in urgent need.
+                Every donation can make a life-saving difference.
+            </p>
+
+            <a href="search.html"><button>🔍 Find Blood Now</button></a>
+            <a href="donor.html"><button class="btn2">🩸 Become a Donor</button></a>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="https://static.vecteezy.com/system/resources/previews/046/005/260/non_2x/poster-s-campaign-and-illustration-of-world-blood-donor-day-in-cartoon-character-and-flat-style-vector.jpg"
+                alt="Blood Donation">
+        </div>
+
+    </section>
+
+    <section class="features">
+
+        <div class="card">
+            <h3>⚡ Instant Emergency Search</h3>
+            <p>Quickly find matching blood donors by city and blood group.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔒 Trusted Community</h3>
+            <p>Helping donors and patients connect safely and efficiently.</p>
+        </div>
+
+        <div class="card">
+            <h3>❤️ Save Precious Lives</h3>
+            <p>One blood donation can bring hope to families in need.</p>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 BloodLink. All Rights Reserved.</p>
+
+    <button id="logoutBtn" class="footer-logout">
+        Logout
+    </button>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="module" src="script.js"></script>
+    <script src="chatbot.js"></script>
+
+    <script>
+        const isLoggedIn = localStorage.getItem("bloodlinkLoggedIn");
+
+        if (!isLoggedIn) {
+            window.location.href = "login.html";
+        }
+    </script>
+
+
+</body>
+
+</html>

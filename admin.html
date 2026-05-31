@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BloodLink Admin</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{
+background:#f7f7f7;
+font-family:Arial,sans-serif;
+}
+
+.admin-box{
+max-width:900px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.admin-box h1{
+text-align:center;
+margin-bottom:20px;
+color:#d40000;
+}
+
+.login-area{
+text-align:center;
+}
+
+.login-area input{
+padding:12px;
+width:260px;
+margin:10px;
+border:1px solid #ccc;
+border-radius:10px;
+}
+
+.login-area button{
+padding:12px 24px;
+border:none;
+background:#d40000;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+#panel{
+display:none;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.card{
+margin-bottom:15px;
+}
+
+.delete-btn{
+background:#d40000;
+color:white;
+border:none;
+padding:8px 14px;
+border-radius:8px;
+cursor:pointer;
+margin-top:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="admin-box">
+
+<h1>🩸 BloodLink Admin Panel</h1>
+
+<div class="login-area" id="loginArea">
+<input type="password" id="adminPass" placeholder="Enter Admin Password">
+<button onclick="login()">Login</button>
+</div>
+
+<div id="panel">
+
+<div class="topbar">
+<h3>Total Donors: <span id="count">0</span></h3>
+<button onclick="loadDonors()">Refresh</button>
+</div>
+
+<div id="donorList"></div>
+
+</div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+getDocs,
+deleteDoc,
+doc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyBzOhq0N6ph6g28jfC-NlMd74ldyz8AcFI",
+authDomain: "bloodlink-d8a8f.firebaseapp.com",
+projectId: "bloodlink-d8a8f",
+storageBucket: "bloodlink-d8a8f.firebasestorage.app",
+messagingSenderId: "15773234921",
+appId: "1:15773234921:web:79aa27932cc6271b35e278"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.login = function(){
+const pass = document.getElementById("adminPass").value;
+
+if(pass === " "){
+document.getElementById("loginArea").style.display = "none";
+document.getElementById("panel").style.display = "block";
+loadDonors();
+}else{
+alert("Wrong Password");
+}
+};
+
+window.loadDonors = async function(){
+
+const snap = await getDocs(collection(db,"donors"));
+const donorList = document.getElementById("donorList");
+
+donorList.innerHTML = "";
+document.getElementById("count").innerText = snap.size;
+
+snap.forEach((item)=>{
+
+const d = item.data();
+
+donorList.innerHTML += `
+<div class="card">
+<h3>${d.name}</h3>
+<p>${d.blood} | ${d.city}</p>
+<p>📞 ${d.phone}</p>
+<button class="delete-btn" onclick="deleteDonor('${item.id}')">Delete</button>
+</div>
+`;
+
+});
+
+};
+
+window.deleteDonor = async function(id){
+
+await deleteDoc(doc(db,"donors",id));
+loadDonors();
+
+};
+
+</script>
+
+</body>
+</html>

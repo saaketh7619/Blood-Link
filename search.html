@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Blood</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+<h1 class="logo">🩸 BloodLink</h1>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="search.html">Find Blood</a></li>
+<li><a href="donor.html">Become Donor</a></li>
+</ul>
+ 
+</nav>
+
+<section class="hero">
+
+<div class="hero-text">
+<h2>Find Blood Quickly</h2>
+<p>Search donors by blood group and city instantly.</p>
+<button id="openSearch">Find Blood</button>
+</div>
+
+<div class="hero-image">
+<img src="https://img.freepik.com/premium-vector/illustration-blood-donation-cheerful-cartoon-character-encouraging-blood-donation_1300528-12434.jpg" alt="Find Blood">
+</div>
+
+</section>
+
+<!-- Search Popup -->
+<div class="modal" id="searchModal">
+<div class="modal-box">
+<span class="close" id="closeSearch">&times;</span>
+
+<h2>🔍 Search Blood</h2>
+<img class="search-top-image" src="https://i.ibb.co/k6svtxq7/Gemini-Generated-Image-sxo5m7sxo5m7sxo5.png" alt="Search Blood">
+<form id="searchForm">
+
+<select required>
+<option value="">Select Blood Group</option>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>AB+</option>
+<option>AB-</option>
+<option>O+</option>
+<option>O-</option>
+</select>
+
+<select required>
+<option value="">Select City</option>
+<option>Ahmedabad</option>
+<option>Amritsar</option>
+<option>Bengaluru</option>
+<option>Bhopal</option>
+<option>Bhubaneswar</option>
+<option>Chandigarh</option>
+<option>Chennai</option>
+<option>Coimbatore</option>
+<option>Cuttack</option>
+<option>Dehradun</option>
+<option>Delhi</option>
+<option>Dhanbad</option>
+<option>Faridabad</option>
+<option>Ghaziabad</option>
+<option>Gurugram</option>
+<option>Guwahati</option>
+<option>Gwalior</option>
+<option>Hyderabad</option>
+<option>Indore</option>
+<option>Jaipur</option>
+<option>Jalandhar</option>
+<option>Jammu</option>
+<option>Jodhpur</option>
+<option>Kanpur</option>
+<option>Kochi</option>
+<option>Kolkata</option>
+<option>Kota</option>
+<option>Lucknow</option>
+<option>Ludhiana</option>
+<option>Madurai</option>
+<option>Mangaluru</option>
+<option>Mumbai</option>
+<option>Mysuru</option>
+<option>Nagpur</option>
+<option>Nashik</option>
+<option>Noida</option>
+<option>Patna</option>
+<option>Pune</option>
+<option>Raipur</option>
+<option>Rajkot</option>
+<option>Ranchi</option>
+<option>Siliguri</option>
+<option>Surat</option>
+<option>Thane</option>
+<option>Tirupati</option>
+<option>Trichy</option>
+<option>Udaipur</option>
+<option>Vadodara</option>
+<option>Varanasi</option>
+<option>Vijayawada</option>
+<option>Visakhapatnam</option>
+<option>Warangal</option>
+</select>
+
+<button type="submit">Search</button>
+
+</form>
+
+<div id="results"></div>
+
+</div>
+</div>
+
+ <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+ <script type="module" src="script.js"></script>
+<script src="chatbot.js"></script>
+ 
+</body>
+</html>
